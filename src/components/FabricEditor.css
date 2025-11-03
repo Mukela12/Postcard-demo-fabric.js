@@ -1,0 +1,324 @@
+.fabric-editor-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7fafc;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #2d3748;
+  color: white;
+  height: 60px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.editor-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.btn-back,
+.btn-export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back {
+  background: #4a5568;
+  color: white;
+}
+
+.btn-back:hover {
+  background: #5a6778;
+}
+
+.btn-export {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-export:hover {
+  background: #1d4ed8;
+}
+
+.editor-workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.toolbar {
+  width: 260px;
+  background: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.toolbar h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #2d3748;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  transition: all 0.2s ease;
+  color: #374151;
+}
+
+.tool-btn:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.tool-btn.active {
+  border-color: #2563eb;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.tool-btn.delete {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.tool-btn.delete:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.canvas-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow: auto;
+  position: relative;
+  background: #e0e0e0;
+}
+
+.canvas-container canvas {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#fabric-canvas {
+  border: 2px solid #2563eb !important;
+}
+
+/* Ensure both Fabric.js canvas layers are visible */
+.canvas-container .lower-canvas,
+.canvas-container .upper-canvas {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.fabric-editor-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.fabric-editor-loading-overlay p {
+  pointer-events: all;
+}
+
+.fabric-editor-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+}
+
+.fabric-editor-error button {
+  padding: 10px 20px;
+  background: #f56565;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.fabric-editor-error button:hover {
+  background: #e53e3e;
+}
+
+.properties-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f7fafc;
+  border-radius: 6px;
+}
+
+.property-label {
+  font-size: 12px;
+  color: #4a5568;
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.property-group {
+  margin-top: 12px;
+}
+
+.property-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d3748;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.property-group textarea {
+  font-family: inherit;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.property-group textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.layers-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+}
+
+.layer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.layer-item:last-child {
+  border-bottom: none;
+}
+
+.layer-item:hover {
+  background: #f7fafc;
+}
+
+.layer-item.active {
+  background: #dbeafe;
+  border-left: 3px solid #2563eb;
+}
+
+.layer-name {
+  font-size: 13px;
+  color: #2d3748;
+  font-weight: 500;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layer-type {
+  font-size: 11px;
+  color: #718096;
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+/* Editor Mode Indicators */
+.fabric-editor-container.simple-mode .canvas-container::after,
+.fabric-editor-container.advanced-mode .canvas-container::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fabric-editor-container.simple-mode .canvas-container::after {
+  content: '🔒 Layout Locked';
+  background: rgba(37, 99, 235, 0.9);
+  color: white;
+}
+
+.fabric-editor-container.advanced-mode .canvas-container::after {
+  content: '✨ Advanced Mode';
+  background: rgba(139, 92, 246, 0.9);
+  color: white;
+}
+
+/* Mode-specific toolbar styling */
+.toolbar.simple-mode {
+  /* Simple mode uses collapsible sections, no extra styling needed */
+}
+
+.toolbar.advanced-mode {
+  /* Advanced mode has more content, ensure proper spacing */
+}
+
+/* Add data attribute to container for mode indicator */
+.fabric-editor-container[data-mode="simple"],
+.fabric-editor-container[data-mode="advanced"] {
+  /* Placeholder for any future mode-specific container styles */
+}
