@@ -279,35 +279,6 @@
   margin-left: 8px;
 }
 
-/* Editor Mode Indicators */
-.fabric-editor-container.simple-mode .canvas-container::after,
-.fabric-editor-container.advanced-mode .canvas-container::after {
-  content: '';
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  z-index: 100;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.fabric-editor-container.simple-mode .canvas-container::after {
-  content: '🔒 Layout Locked';
-  background: rgba(37, 99, 235, 0.9);
-  color: white;
-}
-
-.fabric-editor-container.advanced-mode .canvas-container::after {
-  content: '✨ Advanced Mode';
-  background: rgba(139, 92, 246, 0.9);
-  color: white;
-}
-
 /* Mode-specific toolbar styling */
 .toolbar.simple-mode {
   /* Simple mode uses collapsible sections, no extra styling needed */
